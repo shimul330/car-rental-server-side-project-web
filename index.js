@@ -5,7 +5,8 @@ require('dotenv').config()
 const port = process.env.PORT || 3000;
 
 const admin = require("firebase-admin");
-const serviceAccount = require("./firebase-adminsdk-service-key.json");
+const decoded = Buffer.from(process.env.FB_SERVICE_KEY, 'base64').toString('utf8')
+const serviceAccount = JSON.parse(decoded);
 
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 
@@ -44,7 +45,7 @@ const verifyFirBaseToken = async (req, res, next) => {
   const token = authHeader.split(' ')[1];
   try {
     const decoded = await admin.auth().verifyIdToken(token)
-    console.log('decoded', decoded)
+    
     req.decoded = decoded;
     next();
   }
