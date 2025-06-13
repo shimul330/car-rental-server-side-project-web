@@ -67,7 +67,7 @@ const verifyTokenEmail = (req, res, next)=>{
 async function run() {
   try {
 
-    await client.connect();
+    // await client.connect();
 
     const carCollection = client.db('carDB').collection('cars');
     const bookingCollection = client.db('carDB').collection('booking');
